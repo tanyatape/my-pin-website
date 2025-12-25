@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&family=Prompt:wght@300;600&display=swap" rel="stylesheet">
+    <title>My Letter - For You</title>
+</head>
+<body class="letter-page">
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">Home</a>
+            <a href="timeline.html">Our Memories</a>
+            <a href="letter.html" class="active">My Letter</a>
+        </div>
+    </nav>
+
+    <div id="random-bg-container" class="letter-bg-overlay"></div>
+
+<div class="letter-wrapper">
+    <div class="envelope" onclick="openLetter()">
+        <div class="flap"></div>
+        <div class="text">คลิกเพื่อเปิดจดหมายนะ ❤️</div>
+    </div>
+
+    <div class="letter-paper" id="paper">
+        <div class="letter-content">
+            <p id="typewriter-text"></p>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+<script>
+    const imagesCount = 39; 
+    const videosCount = 12; 
+    const webpsCount = 4;   
+
+    function changeBackground() {
+        const container = document.getElementById('random-bg-container');
+        if (!container) return;
+
+        const type = Math.floor(Math.random() * 3) + 1;
+        let fileName = "";
+
+        if (type === 1) {
+            fileName = `1 (${Math.floor(Math.random() * imagesCount) + 1}).jpg`;
+        } else if (type === 2) {
+            fileName = `2 (${Math.floor(Math.random() * videosCount) + 1}).mp4`;
+        } else {
+            fileName = `3 (${Math.floor(Math.random() * webpsCount) + 1}).webp`;
+        }
+
+        const filePath = `img/random/${fileName}`;
+        const isVideo = fileName.endsWith('.mp4');
+
+        // สร้าง Element ใหม่แล้วค่อยลบอันเก่าเพื่อความสมูท
+        const newElement = isVideo ? document.createElement('video') : document.createElement('div');
+        
+        if (isVideo) {
+            newElement.src = filePath;
+            newElement.autoplay = true;
+            newElement.muted = true;
+            newElement.loop = true;
+            newElement.style.cssText = "position:absolute; width:100%; height:100%; object-fit:cover; filter:blur(10px); opacity:0; transition:opacity 1.5s; z-index:1;";
+        } else {
+            newElement.style.cssText = `position:absolute; width:100%; height:100%; background-image:url("${filePath}"); background-size:cover; background-position:center; filter:blur(10px); opacity:0; transition:opacity 1.5s; z-index:1;`;
+        }
+
+        container.appendChild(newElement);
+        setTimeout(() => {
+            newElement.style.opacity = '0.5';
+            // ลบลูกตัวแรกที่เก่ากว่าทิ้ง
+            if (container.children.length > 1) {
+                setTimeout(() => container.removeChild(container.firstChild), 1500);
+            }
+        }, 100);
+    }
+    
+    changeBackground();
+    setInterval(changeBackground, 8000);
+
+    function openLetter() {
+        const envelope = document.querySelector('.envelope');
+        const textDisplay = document.getElementById('typewriter-text');
+        
+        if(!envelope.classList.contains('open')) {
+            envelope.classList.add('open');
+            textDisplay.innerHTML = "";
+            
+            setTimeout(() => {
+                let i = 0;
+                const message = `ถึง ปิ่น ที่รักของเค้า\n
+ขอบคุณที่เดินเข้ามาในชีวิตของเค้า เธอไม่เคยทำให้ชีวิตเค้าแย่ลงเลย กลับกันเป็นเค้าที่รู้สึกผิดที่พาเธอมาลำบาก แต่เธอก็ยังเลือกที่จะอยู่กับเค้า ไม่ทิ้งเค้าไปไหน\n
+ขอบคุณที่อยู่ด้วยกันมาจนถึงขนาดนี้ ขอบคุณที่ร่วมทุกข์ร่วมสุขและผ่านอะไรหลายๆ อย่างมาด้วยกัน ความอดทนและความรักของเธอมีความหมายต่อเค้ามากจริงๆ\n
+ต่อจากนี้ไป ไม่ว่าจะเจอเรื่องอะไรอีก เค้าสัญญาว่าจะไม่ปล่อยมือปิ่นเหมือนที่เธอไม่เคยปล่อยมือเค้า เราจะเติบโตและมีความสุขไปด้วยกันนะ\n
+รักที่สุดเลย 🤍 \n
+จาก พราหมณ์`;
+                function type() {
+                    if (i < message.length) {
+                        textDisplay.innerHTML += message.charAt(i);
+                        i++;
+                        setTimeout(type, 70);
+                    }
+                }
+                type();
+            }, 1200);
+        }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;700&family=Prompt:wght@300;600&display=swap" rel="stylesheet">
+    <title>Our Memories - Timeline</title>
+</head>
+<body class="timeline-page">
+    <nav>
+        <div class="nav-container">
+            <a href="index.html">Home</a>
+            <a href="timeline.html" class="active">Our Memories</a>
+            <a href="letter.html">My Letter</a>
+        </div>
+    </nav>
+
+    <div class="timeline-wrapper">
+        <h1>Our Love Journey</h1>
+        <p class="hint">ใช้เมาส์ลากซ้าย-ขวา เพื่อดูความทรงจำนะ ❤️</p>
+        
+        <div class="horizontal-scroll" id="scroll-container">
+            <div class="timeline-line"></div>
+            
+            <div class="event-card" onclick="showStory('24 Sep 2024', 'The First Day', 'วันแรกที่เราเจอกัน...', 'img/timeline/1.mp4')">
+                <div class="dot"></div>
+                <div class="date">24 Sep 2024</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/1-1.jpg" alt="thumb"> 
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('2 Nov 2024', 'First Concert', 'ดูคอนเสิร์ต La La Land ด้วยกัน', 'img/timeline/2-2.jpg')">
+                <div class="dot"></div>
+                <div class="date">2 Nov 2024</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/2-1.jpg" alt="thumb">
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('3 Nov 2024', 'Suki Teenoi', 'สุกี้ตี๋น้อย แต่ปวดฟัน...', 'img/timeline/3.jpg')">
+                <div class="dot"></div>
+                <div class="date">3 Nov 2024</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/3.jpg" alt="thumb">
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('16 Jan 2025', 'Couple Shirt', 'เสื้อคู่ ที่ไม่ได้นัด', 'img/timeline/4.jpg')">
+                <div class="dot"></div>
+                <div class="date">16 Jan 2025</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/4.jpg" alt="thumb">
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('11 May 2025', 'Real Couple Shirt', 'เสื้อคู่ที่เบบี๋ทำให้', 'img/timeline/5-1.mp4')">
+                <div class="dot"></div>
+                <div class="date">11 May 2025</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/5-2.jpg" alt="thumb">
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('17 Jun 2025', 'Pin Day', 'เค้กวันเกิดก้อนแรก', 'img/timeline/6-1.mp4')">
+                <div class="dot"></div>
+                <div class="date">17 Jun 2025</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/6-2.jpg" alt="thumb">
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('7 Sep 2025', 'Together', 'อยู่ด้วยกันวันแรก', 'img/timeline/7-1.mp4')">
+                <div class="dot"></div>
+                <div class="date">17 Jun 2025</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/7-2.png" alt="thumb">
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('28 Sep 2025', 'Milk Shake', 'กินศรีจันทร์ครั้งแรก', 'img/timeline/8.jpg')">
+                <div class="dot"></div>
+                <div class="date">28 Sep 2025</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/8.jpg" alt="thumb">
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('1 Dec 2025', 'First Hair Cut', 'เบบี๋พาเค้ามาตัดผมครั้งแรก', 'img/timeline/9.jpg')">
+                <div class="dot"></div>
+                <div class="date">1 Dec 2025</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/9.jpg" alt="thumb">
+                </div>
+            </div>
+
+            <div class="event-card" onclick="showStory('13 Dec 2025', 'First Bouquet', 'ดอกไม้ช่อแรกของเรา', 'img/timeline/10-1.mp4')">
+                <div class="dot"></div>
+                <div class="date">13 Dec 2025</div>
+                <div class="card-thumb">
+                    <img src="img/timeline/10-2.jpg" alt="thumb">
+                </div>
+            </div>
+
+            <div style="min-width: 250px;"></div>
+        </div>
+    </div>
+
+    <div id="storyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <img id="modalImg" src="" alt="Memory" style="display:none;">
+            <video id="modalVideo" controls style="display:none;"></video>
+            
+            <div class="modal-text-container">
+                <h2 id="modalDate"></h2>
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
